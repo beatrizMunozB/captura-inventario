@@ -476,7 +476,7 @@ fun PrimerFiltroScreen(navController: NavController) {
             )
 
             Text(
-                text = "Inventario Version 1.3.8 (2026-11)",
+                text = "Inventario Version 1.3.9 (2026-11)",
                 color = Color.White,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
@@ -1689,6 +1689,7 @@ fun SecondScreen(
 
             Log.d("*MAKITA*", "Validando ubicacion: $binCode")
             Log.d("*MAKITA*", "Bodega SecondScreen : ${Sesion.bodega}")
+            Log.d("*MAKITA*", "Bodega SecondScreen : ${binCode}")
 
             // Validar que la ubicación pertenezca a la bodega
             val resp = apiService.validarUbicacionBodega(
@@ -1698,7 +1699,16 @@ fun SecondScreen(
 
             Log.d("*MAKITA*", "Respuesta validar ubicacion: $resp")
 
+            if (resp.trim().uppercase() == "SI") {
 
+                itemFocusRequester.requestFocus()
+
+            } else {
+                itemFocusRequester.requestFocus()
+            }
+
+            /*
+            que no valide la ubicacion mienttras por que hay etiquetas malas
             if (resp.trim().uppercase() == "SI") {
 
                 itemFocusRequester.requestFocus()
@@ -1710,6 +1720,7 @@ fun SecondScreen(
                 ubicacion = ""
                 ubicacionFocusRequester.requestFocus()
             }
+            */
 
 
         } catch (e: Exception) {
